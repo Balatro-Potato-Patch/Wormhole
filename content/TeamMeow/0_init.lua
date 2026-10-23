@@ -1,4 +1,5 @@
 Wormhole.TEAM_MEOW = {}
+Wormhole.TEAM_MEOW.cursor_supported = love.mouse.isCursorSupported( )
 
 Wormhole.TEAM_MEOW.DEBUG = false
 local old = Game.init_game_object
@@ -11,7 +12,9 @@ end
 local exit_mods_hook = G.FUNCS.exit_mods
 function G.FUNCS.exit_mods(e, ...)
 	local ret = exit_mods_hook(e, ...)
-	love.mouse.setCursor()
+	if Wormhole.TEAM_MEOW.cursor_supported then
+		love.mouse.setCursor()
+	end
 end
 
 SMODS.Atlas({
@@ -36,7 +39,9 @@ G.E_MANAGER:add_event(Event({
 	trigger = "after",
 	delay = 0,
 	func = function()
-		Wormhole.TEAM_MEOW.cursor = love.mouse.newCursor(G.ASSET_ATLAS.worm_meowPaw.image_data, 20, 19)
+		if Wormhole.TEAM_MEOW.cursor_supported then
+			Wormhole.TEAM_MEOW.cursor = love.mouse.newCursor(G.ASSET_ATLAS.worm_meowPaw.image_data, 20, 19)
+		end
 		return true
 	end,
 }))
@@ -219,7 +224,9 @@ function Moveable:hover()
 	hover_hook(self)
 	if (self.ppu_team or {}).name == "meow" then
 		local member = self.ppu_member
-		love.mouse.setCursor(Wormhole.TEAM_MEOW.cursor)
+		if Wormhole.TEAM_MEOW.cursor_supported then
+			love.mouse.setCursor(Wormhole.TEAM_MEOW.cursor)
+		end
 		self.children.center:set_sprite_pos({
 			x = member.pos and member.pos.x or 0,
 			y = 1,
@@ -234,7 +241,9 @@ function Card:stop_hover()
 	stop_hover_hook(self)
 	if (self.ppu_team or {}).name == "meow" then
 		local member = self.ppu_member
-		love.mouse.setCursor()
+		if Wormhole.TEAM_MEOW.cursor_supported then
+			love.mouse.setCursor()
+		end
 		self.children.center:set_sprite_pos({ x = member.pos and member.pos.x or 0, y = 0 })
 	end
 end

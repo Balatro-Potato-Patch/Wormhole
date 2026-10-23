@@ -1218,7 +1218,9 @@ function Card:stop_drag(...)
 			func = function()
 				play_sound("tarot2", nil, 0.8)
 				closest:juice_up(0.2, 0.5)
-				love.mouse.setCursor()
+				if Wormhole.TEAM_MEOW.cursor_supported then
+					love.mouse.setCursor()
+				end
 				return true
 			end,
 		}))
@@ -1259,7 +1261,9 @@ function Card:stop_drag(...)
 			func = function()
 				play_sound("tarot2", nil, 0.8)
 				closest:juice_up(0.2, 0.5)
-				love.mouse.setCursor()
+				if Wormhole.TEAM_MEOW.cursor_supported then
+					love.mouse.setCursor()
+				end
 				return true
 			end,
 		}))
@@ -1286,10 +1290,10 @@ function Game:update(dt, ...)
 						end
 					end
 				end
-				if bool then
+				if bool and Wormhole.TEAM_MEOW.cursor_supported then
 					love.mouse.setCursor(Wormhole.TEAM_MEOW.cursor)
 					alreadyset = true
-				elseif not alreadyset then
+				elseif not alreadyset and Wormhole.TEAM_MEOW.cursor_supported then
 					love.mouse.setCursor()
 				end
 			end
